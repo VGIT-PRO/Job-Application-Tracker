@@ -1,0 +1,312 @@
+{
+  "name": "Job Application Tracker",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Job Tracker",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Company"
+            },
+            {
+              "fieldLabel": "Role"
+            },
+            {
+              "fieldLabel": "Location"
+            },
+            {
+              "fieldLabel": "Required skills"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e779a6bb-9b01-409a-9d57-d10dddb887b7",
+      "name": "On form submission",
+      "webhookId": "0493fb4c-3ac1-41c3-8971-d5919aeb5599"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "d4beb197-e7fb-42b4-a50b-1e9d5731a885",
+              "leftValue": "={{ $json['Required skills'] }}",
+              "rightValue": "SQL",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        224,
+        0
+      ],
+      "id": "8e8d5644-9a66-4b27-abce-fec3b217503d",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2345d434-f97f-4e50-9704-4512690beb39",
+              "name": "Match",
+              "value": "High",
+              "type": "string"
+            },
+            {
+              "id": "fb8caf9d-8317-4408-bff1-8fc720640963",
+              "name": "Status",
+              "value": "To apply",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        -96
+      ],
+      "id": "7d72e787-5204-41aa-a7f2-ae6f5e397bb6",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "59d1d816-78b0-4d45-b845-87d5f5661804",
+              "name": "Match",
+              "value": "Low",
+              "type": "string"
+            },
+            {
+              "id": "3c271079-0030-476f-9ec5-1594404dfb00",
+              "name": "Status",
+              "value": "To apply",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        96
+      ],
+      "id": "0d47d39d-9f76-4df4-b29d-d961c8f5af4b",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REMOVED",
+          "mode": "list",
+          "cachedResultName": "automation_job_tracker",
+          "cachedResultUrl": "REMOVED"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2143644244,
+          "mode": "list",
+          "cachedResultName": "Job tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Lw0BUY7wymMjKIUfg2gAONGH3_5Aft-xLgrkZ9Ol20Q/edit#gid=2143644244"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Company": "={{ $json.Company }}",
+            "Role": "=\t{{ $json.Role }}",
+            "Location": "={{ $json.Location }}",
+            "Required skills": "={{ $json['Required skills'] }}",
+            "Match": "={{ $json.Match }}",
+            "Status": "={{ $json.Status }}",
+            "Follow-up date": "={{ $now.plus({ days: 7 }).toFormat('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Role",
+              "displayName": "Role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Required skills",
+              "displayName": "Required skills",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Match",
+              "displayName": "Match",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Follow-up date",
+              "displayName": "Follow-up date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        -96
+      ],
+      "id": "8f47ed71-a277-47aa-94cc-569dd4cc00f6",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "6S5iiNPHVqdJxG3v",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "cd46a822-4cec-4244-be4d-f4588ef281d5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8f4d2a158eba6cd13dd1ad3b68c7f908d39175ec589c52d7489869c6347d791b"
+  },
+  "nodeGroups": [],
+  "id": "WUtTp1UTGBu77rz0",
+  "tags": []
+}
